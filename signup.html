@@ -1,0 +1,1062 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create your Stackly workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:#070706;
+  --panel:#11110f;
+  --panel-2:#191813;
+  --line:#332d20;
+  --text:#f6f0e3;
+  --muted:#aaa18f;
+  --blue:#cba85b;
+  --teal:#e2c878;
+  --amber:#f0cf72;
+  --danger:#FF6B6B;
+  --display:'Space Grotesk',sans-serif;
+  --body:'Inter',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --radius:14px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--body);
+  overflow-x:hidden;
+  background-image:radial-gradient(circle at 80% 0,rgba(203,168,91,.09),transparent 28%),linear-gradient(180deg,#070706,#0b0a08 55%,#070706);
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:600;letter-spacing:-0.01em;}
+p{margin:0;color:var(--muted);line-height:1.6;}
+.mono{font-family:var(--mono);}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--teal);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.eyebrow::before{
+  content:'';
+  width:6px;height:6px;border-radius:50%;
+  background:var(--teal);
+  box-shadow:0 0 8px var(--teal);
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+::selection{background:var(--blue);color:#fff;}
+::-webkit-scrollbar{width:10px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px;}
+
+/* ============ BOOT / SYSTEM ASSEMBLY OVERLAY ============ */
+#boot{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .6s ease, visibility .6s ease;
+}
+#boot.done{opacity:0;visibility:hidden;pointer-events:none;}
+#boot svg{width:min(520px,80vw);height:auto;}
+.boot-label{
+  position:absolute;bottom:14%;left:50%;transform:translateX(-50%);
+  font-family:var(--mono);font-size:12px;color:var(--muted);
+  letter-spacing:0.12em;text-transform:uppercase;
+}
+.boot-node{opacity:0;transform-origin:center;animation:nodePop .5s forwards;}
+.boot-line{stroke-dasharray:200;stroke-dashoffset:200;animation:drawLine 0.7s forwards;}
+@keyframes nodePop{
+  0%{opacity:0;transform:scale(0);}
+  60%{opacity:1;transform:scale(1.25);}
+  100%{opacity:1;transform:scale(1);}
+}
+@keyframes drawLine{ to{stroke-dashoffset:0;} }
+
+/* ============ NAV ============ */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  background:rgba(7,7,6,0.86);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.navbar{
+  max-width:1180px;margin:0 auto;padding:0 32px;
+  height:72px;display:flex;align-items:center;justify-content:space-between;
+}
+.logo{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--display);font-weight:700;font-size:19px;
+}
+.brand-logo{display:block;width:178px;height:48px;object-fit:contain;object-position:left center}
+.auth-card .brand-logo{width:190px;height:54px;object-position:center}
+.footer-grid .brand-logo{width:190px;height:54px}
+.logo .mark{
+  width:26px;height:26px;position:relative;flex:none;
+}
+.logo .mark svg{width:100%;height:100%;}
+svg [fill="#4F7CFF"],svg [fill="#00D9B8"]{fill:var(--teal)!important}
+svg [stroke="#2C3A63"],svg [stroke="#1A2440"],svg [stroke="#3A4568"]{stroke:#51452c!important}
+svg [stroke="#00D9B8"]{stroke:var(--teal)!important}
+.navlinks{
+  display:flex;align-items:center;gap:2px;
+  position:relative;
+}
+.navlinks a{
+  position:relative;
+  background:none;border:none;color:var(--muted);
+  font-size:14px;font-weight:500;
+  padding:10px 16px;border-radius:8px;
+  transition:color .25s ease;
+  font-family:var(--body);
+}
+.navlinks a:hover{color:var(--text);}
+.navlinks a.active{color:var(--text);}
+#navGlider{
+  position:absolute;bottom:2px;height:2px;background:var(--teal);
+  box-shadow:0 0 8px var(--teal);
+  border-radius:2px;
+  transition:left .35s cubic-bezier(.65,0,.35,1), width .35s cubic-bezier(.65,0,.35,1);
+}
+.navcta{display:flex;align-items:center;gap:10px;}
+.btn{
+  font-size:14px;font-weight:600;padding:10px 18px;border-radius:9px;
+  border:1px solid var(--line);background:transparent;color:var(--text);
+  transition:transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.btn:hover{border-color:var(--blue);transform:translateY(-1px);}
+.btn-primary{
+  background:linear-gradient(135deg,#f1d486,#b58b3c);
+  border:none;color:#100e09;
+  box-shadow:0 0 0 0 rgba(79,124,255,0.5);
+}
+.btn-primary:hover{box-shadow:0 6px 20px -4px rgba(79,124,255,0.6);transform:translateY(-2px);}
+.hamburger{display:none;background:none;border:none;color:var(--text);}
+
+/* ============ PAGE SWITCH SYSTEM ============ */
+main{padding-top:72px;position:relative;}
+.page{
+  display:none;
+  animation:pageIn .55s ease both;
+}
+.page.active{display:block;}
+@keyframes pageIn{
+  from{opacity:0;transform:translateY(14px);}
+  to{opacity:1;transform:translateY(0);}
+}
+#scanline{
+  position:fixed;top:0;left:0;right:0;height:2px;z-index:600;
+  background:linear-gradient(90deg,transparent,var(--teal),var(--blue),transparent);
+  transform:translateX(-100%);
+  opacity:0;
+}
+#scanline.run{
+  animation:sweep .6s ease-out;
+}
+@keyframes sweep{
+  0%{transform:translateX(-100%);opacity:1;}
+  100%{transform:translateX(100%);opacity:1;}
+}
+
+/* ============ REVEAL ============ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-stagger > *{opacity:0;transform:translateY(20px);transition:opacity .6s ease, transform .6s ease;}
+.reveal-stagger.visible > *{opacity:1;transform:translateY(0);}
+.reveal-stagger.visible > *:nth-child(1){transition-delay:.03s;}
+.reveal-stagger.visible > *:nth-child(2){transition-delay:.1s;}
+.reveal-stagger.visible > *:nth-child(3){transition-delay:.17s;}
+.reveal-stagger.visible > *:nth-child(4){transition-delay:.24s;}
+.reveal-stagger.visible > *:nth-child(5){transition-delay:.31s;}
+.reveal-stagger.visible > *:nth-child(6){transition-delay:.38s;}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;padding:110px 0 90px;overflow:hidden;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center;
+}
+.hero h1{
+  font-size:52px;line-height:1.08;margin:18px 0 20px;
+}
+.hero h1 .hl{color:var(--teal);}
+.hero p.lead{font-size:17px;max-width:480px;}
+.hero-actions{display:flex;gap:14px;margin-top:32px;}
+.hero-stats{
+  display:flex;gap:36px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line);
+}
+.stat .num{font-family:var(--display);font-size:30px;font-weight:700;color:var(--text);}
+.stat .num .plus{color:var(--teal);}
+.stat .label{font-size:12px;color:var(--muted);font-family:var(--mono);text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;}
+
+.orb-wrap{position:relative;height:440px;}
+.orb-wrap svg{width:100%;height:100%;}
+.hero-photo,.editorial-photo{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 80px -35px rgba(226,200,120,.35)}
+.hero-photo{height:500px}.editorial-photo{height:360px}
+.hero-photo img,.editorial-photo img,.thumb img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.82) contrast(1.06)}
+.hero-photo:after,.editorial-photo:after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,rgba(7,7,6,.28),transparent 45%,rgba(226,200,120,.08));pointer-events:none}
+.photo-label{position:absolute;left:22px;bottom:20px;z-index:2;padding:8px 12px;border:1px solid rgba(226,200,120,.4);background:rgba(7,7,6,.72);backdrop-filter:blur(8px);border-radius:30px;font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.pulse-node{animation:pulseNode 3s ease-in-out infinite;}
+@keyframes pulseNode{
+  0%,100%{r:5;opacity:0.85;}
+  50%{r:7;opacity:1;}
+}
+.flow-line{stroke-dasharray:6 8;animation:flowMove 2.2s linear infinite;}
+@keyframes flowMove{to{stroke-dashoffset:-140;}}
+.orbit{animation:spin 26s linear infinite;transform-origin:center;}
+.orbit.rev{animation-direction:reverse;animation-duration:34s;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ============ MODULE / SERVICE CARDS ============ */
+.section{padding:90px 0;}
+.section-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(100deg,rgba(226,200,120,.055),transparent 55%)}
+.split-feature{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+.metric-strip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.metric-cell{padding:30px;border-right:1px solid var(--line)}.metric-cell:last-child{border-right:0}.metric-cell strong{display:block;font:600 30px var(--display);color:var(--teal);margin-bottom:7px}.metric-cell span{font-size:13px;color:var(--muted)}
+.quote-card{padding:48px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,#17150f,#0d0d0b)}.quote-card blockquote{font:500 26px/1.45 var(--display);margin:0 0 24px}.quote-card cite{font-style:normal;color:var(--muted);font-size:14px}
+.cta-panel{display:flex;justify-content:space-between;gap:30px;align-items:center;padding:52px;border:1px solid #6b5930;border-radius:22px;background:radial-gradient(circle at 90% 20%,rgba(226,200,120,.16),transparent 30%),#11100c}.cta-panel h2{font-size:32px;margin-bottom:10px}.cta-panel p{max-width:570px}
+.section-head{max-width:640px;margin-bottom:52px;}
+.section-head h2{font-size:34px;margin-top:14px;}
+.section-head p{margin-top:14px;font-size:16px;}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:28px;
+  position:relative;
+  overflow:hidden;
+  transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+.card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(140px 140px at var(--mx,50%) var(--my,50%), rgba(79,124,255,0.14), transparent 70%);
+  opacity:0;transition:opacity .3s ease;
+  pointer-events:none;
+}
+.card:hover::before{opacity:1;}
+.card:hover{transform:translateY(-6px);border-color:var(--blue);box-shadow:0 16px 40px -20px rgba(0,0,0,0.6);}
+.card .icon{
+  width:44px;height:44px;border-radius:10px;
+  background:var(--panel-2);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:18px;color:var(--teal);
+  transition:background .3s ease, transform .3s ease;
+}
+.card:hover .icon{background:linear-gradient(135deg,var(--blue),var(--teal));color:#0B1120;transform:rotate(8deg) scale(1.05);}
+.card h3{font-size:18px;margin-bottom:8px;}
+.card p{font-size:14px;}
+.tag{
+  font-family:var(--mono);font-size:11px;color:var(--muted);
+  border:1px solid var(--line);padding:3px 9px;border-radius:20px;
+  display:inline-block;margin-top:16px;text-transform:uppercase;letter-spacing:.06em;
+}
+
+/* connecting line drawn between module cards on the services page */
+.module-web{position:relative;}
+.module-web svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.module-web .grid-3{position:relative;z-index:1;}
+
+/* ============ STEPS (legit sequence — implementation flow) ============ */
+.steps{display:flex;gap:0;counter-reset:step;margin-top:10px;}
+.step{flex:1;position:relative;padding:0 20px 0 0;}
+.step:not(:last-child)::after{
+  content:'';position:absolute;top:22px;left:calc(100% - 6px);width:calc(100% - 40px);
+  height:1px;background:repeating-linear-gradient(90deg,var(--line) 0 6px, transparent 6px 12px);
+}
+.step .idx{
+  font-family:var(--mono);font-size:13px;color:var(--teal);
+  width:44px;height:44px;border:1px solid var(--teal);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  background:rgba(0,217,184,0.06);
+}
+.step h4{font-size:16px;margin-bottom:8px;}
+.step p{font-size:13.5px;}
+
+/* ============ ABOUT ============ */
+.about-hero{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.timeline{margin-top:20px;border-left:1px solid var(--line);padding-left:28px;}
+.tl-item{position:relative;padding-bottom:34px;}
+.tl-item::before{
+  content:'';position:absolute;left:-33px;top:2px;width:10px;height:10px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--teal);
+}
+.tl-item .yr{font-family:var(--mono);color:var(--teal);font-size:13px;}
+.tl-item h4{margin:6px 0 6px;font-size:16px;}
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:20px;}
+.value{padding:22px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-align:left;}
+.value .num{font-family:var(--mono);color:var(--muted);font-size:12px;}
+.value h4{margin:10px 0 6px;font-size:15px;}
+.value p{font-size:13px;}
+
+/* ============ BLOG ============ */
+.filters{display:flex;gap:8px;margin-bottom:32px;position:relative;}
+.filters button{
+  background:none;border:1px solid var(--line);color:var(--muted);
+  padding:8px 16px;border-radius:20px;font-size:13px;font-weight:500;
+  transition:all .25s ease;
+}
+.filters button.active{background:var(--teal);color:#08131a;border-color:var(--teal);}
+.blog-card{cursor:default;}
+.blog-card .thumb{
+  height:150px;border-radius:10px;margin-bottom:18px;
+  background:linear-gradient(135deg,var(--panel-2),var(--bg));
+  border:1px solid var(--line);
+  position:relative;overflow:hidden;
+}
+.blog-card .thumb svg{position:absolute;inset:0;width:100%;height:100%;opacity:.7;}
+.blog-card:nth-child(odd) .thumb{background:url('assets/nexora-operations.webp') center/cover}.blog-card:nth-child(even) .thumb{background:url('assets/nexora-team.webp') center/cover}.blog-card .thumb svg{display:none}
+.blog-card .meta{display:flex;gap:10px;font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:10px;text-transform:uppercase;}
+.blog-card .meta .cat{color:var(--amber);}
+.blog-card[data-hidden="true"]{display:none;}
+
+/* ============ CONTACT ============ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start;}
+.field{margin-bottom:20px;position:relative;}
+.field input, .field textarea{
+  width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:16px 14px 8px;color:var(--text);font-family:var(--body);font-size:14px;
+  transition:border-color .25s ease, box-shadow .25s ease;
+  resize:none;
+}
+.field textarea{min-height:110px;}
+.field label{
+  position:absolute;left:15px;top:15px;color:var(--muted);font-size:14px;
+  transition:all .2s ease;pointer-events:none;
+}
+.field input:focus, .field textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(79,124,255,0.15);}
+.field input:focus ~ label,
+.field input:not(:placeholder-shown) ~ label,
+.field textarea:focus ~ label,
+.field textarea:not(:placeholder-shown) ~ label{
+  top:6px;font-size:11px;color:var(--teal);
+}
+.contact-info-item{display:flex;gap:14px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--line);}
+.contact-info-item .icon{
+  width:38px;height:38px;flex:none;border-radius:9px;background:var(--panel-2);
+  display:flex;align-items:center;justify-content:center;color:var(--teal);border:1px solid var(--line);
+}
+.submit-btn{position:relative;overflow:hidden;width:100%;padding:14px;font-size:15px;}
+.submit-btn .txt, .submit-btn .check{transition:opacity .25s ease, transform .25s ease;}
+.submit-btn .check{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(0.6);}
+.submit-btn.sent .txt{opacity:0;}
+.submit-btn.sent .check{opacity:1;transform:scale(1);}
+.submit-btn.sent{background:linear-gradient(135deg,var(--teal),#00A88F);}
+.check-draw{stroke-dasharray:24;stroke-dashoffset:24;}
+.submit-btn.sent .check-draw{animation:drawLine .4s .1s forwards;}
+
+/* ============ AUTH (login/signup) ============ */
+.auth-wrap{
+  min-height:calc(100vh - 72px);
+  display:flex;align-items:center;justify-content:center;
+  padding:60px 20px;position:relative;
+}
+.auth-bg{position:absolute;inset:0;overflow:hidden;z-index:0;opacity:.5;}
+.auth-bg svg{width:100%;height:100%;}
+.auth-card{
+  position:relative;z-index:1;
+  width:420px;background:var(--panel);border:1px solid var(--line);
+  border-radius:18px;padding:40px 36px;
+  box-shadow:0 30px 60px -30px rgba(0,0,0,0.7);
+}
+.auth-card .logo{justify-content:center;margin-bottom:6px;}
+.auth-card h2{text-align:center;font-size:24px;margin-top:14px;}
+.auth-card .sub{text-align:center;font-size:13.5px;margin-top:6px;margin-bottom:28px;}
+.auth-card .field input{padding:14px 14px 14px 14px;}
+.auth-card .field label{top:14px;}
+.strength{height:4px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden;}
+.strength-bar{height:100%;width:0%;background:var(--danger);transition:width .35s ease, background .35s ease;}
+.strength-label{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:6px;display:block;}
+.auth-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin:14px 0 22px;color:var(--muted);}
+.auth-row a{color:var(--teal);}
+.checkbox-row{display:flex;align-items:flex-start;gap:10px;font-size:12.5px;color:var(--muted);margin-bottom:22px;}
+.checkbox-row input{margin-top:2px;}
+.auth-switch{text-align:center;margin-top:22px;font-size:13.5px;color:var(--muted);}
+.auth-switch a{color:var(--teal);font-weight:600;cursor:pointer;}
+.divider{display:flex;align-items:center;gap:12px;margin:24px 0;color:var(--muted);font-size:12px;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--line);}
+.spinner{
+  width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,0.35);
+  border-top-color:#fff;display:inline-block;vertical-align:middle;margin-right:8px;
+  animation:spin .7s linear infinite;display:none;
+}
+.auth-card .btn-primary.loading .spinner{display:inline-block;}
+.auth-card .btn-primary.loading .label-text{opacity:.8;}
+
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--line);padding:82px 32px 30px;}
+.footer-top{display:grid;grid-template-columns:300px minmax(0,1fr);gap:64px;align-items:start;}
+.footer-brand p{margin:16px 0 22px;max-width:360px;font-size:14px;}
+.footer-contact{display:grid;gap:8px;margin-top:20px;}.footer-contact a{font-size:13px;color:var(--muted)}.footer-contact a:hover{color:var(--teal)}
+.socials{display:flex;gap:10px;margin-top:22px}.social-link{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--muted);transition:.25s ease}.social-link:hover{color:#100e09;background:var(--teal);border-color:var(--teal);transform:translateY(-2px)}.social-link svg{width:17px;height:17px;fill:currentColor}
+.footer-cols{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:24px;align-items:start;padding-top:8px;}.footer-col{min-width:0;padding-top:0;}
+.footer-col h5{display:flex;align-items:center;min-height:20px;font-family:var(--mono);font-size:11px;line-height:1.4;text-transform:uppercase;color:var(--teal);letter-spacing:.11em;margin:0 0 22px;padding:0;}
+.footer-col a{display:block;font-size:13.5px;color:var(--muted);margin-bottom:11px;transition:color .2s ease;cursor:pointer;}
+.footer-col a:hover{color:var(--text);}
+.footer-newsletter{margin-top:48px;padding:28px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,430px);align-items:center;gap:40px}.footer-newsletter h4{font-size:18px;margin-bottom:5px}.footer-newsletter p{font-size:13px}.newsletter-form{display:flex;gap:10px;min-width:min(100%,430px)}.newsletter-form input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:9px;color:var(--text);padding:12px 14px;outline:none}.newsletter-form input:focus{border-color:var(--teal)}
+.footer-bottom{padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);}.footer-legal{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.footer-legal a:hover{color:var(--text)}
+.error-page{min-height:calc(100vh - 72px);display:grid;place-items:center;padding:100px 24px;text-align:center}.error-code{font:700 clamp(100px,22vw,220px)/.8 var(--display);letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px var(--teal);filter:drop-shadow(0 0 28px rgba(226,200,120,.18))}.error-page h1{font-size:clamp(30px,5vw,52px);margin:34px 0 14px}.error-page p{max-width:540px;margin:0 auto}.error-actions{display:flex;justify-content:center;gap:12px;margin-top:30px}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:900px){
+  .hero-grid,.about-hero,.contact-grid,.grid-2,.split-feature{grid-template-columns:1fr;}
+  .grid-3{grid-template-columns:1fr 1fr;}
+  .values-grid{grid-template-columns:1fr 1fr;}
+  .steps{flex-direction:column;gap:26px;}
+  .step:not(:last-child)::after{display:none;}
+  .navlinks{display:none;}
+  .hamburger{display:block;}
+  .orb-wrap{height:280px}.hero-photo{height:380px}.metric-strip{grid-template-columns:1fr 1fr}.metric-cell:nth-child(2){border-right:0}.cta-panel{align-items:flex-start;flex-direction:column}
+  .hero h1{font-size:38px;}
+  .footer-top{grid-template-columns:1fr;gap:42px}.footer-cols{grid-template-columns:repeat(4,minmax(0,1fr))}.footer-newsletter{grid-template-columns:1fr;gap:22px}.newsletter-form{width:100%;max-width:520px}
+}
+@media (max-width:560px){
+  .grid-3,.values-grid{grid-template-columns:1fr;}
+  .wrap{padding:0 20px;}
+  footer{padding-top:64px;padding-left:20px;padding-right:20px}.footer-cols{grid-template-columns:1fr 1fr;column-gap:28px;row-gap:34px}.footer-newsletter{align-items:stretch}.newsletter-form{min-width:0;flex-direction:column}.footer-bottom{align-items:flex-start;flex-direction:column}.footer-legal{gap:12px 18px}.metric-strip{grid-template-columns:1fr}.metric-cell{border-right:0;border-bottom:1px solid var(--line)}
+}
+</style>
+<link rel="stylesheet" href="assets/responsive.css?v=5">
+</head>
+<body>
+
+<!-- BOOT SEQUENCE: modules assembling into one system -->
+<div id="boot">
+  <div>
+    <svg viewBox="0 0 400 260">
+      <g class="boot-node" style="animation-delay:.05s" transform="translate(40,40)"><circle r="7" fill="#4F7CFF"/><text x="0" y="-16" text-anchor="middle" fill="#8A94AC" font-family="JetBrains Mono" font-size="10">FINANCE</text></g>
+      <g class="boot-node" style="animation-delay:.15s" transform="translate(360,40)"><circle r="7" fill="#00D9B8"/><text x="0" y="-16" text-anchor="middle" fill="#8A94AC" font-family="JetBrains Mono" font-size="10">HR</text></g>
+      <g class="boot-node" style="animation-delay:.25s" transform="translate(40,220)"><circle r="7" fill="#FFB020"/><text x="0" y="30" text-anchor="middle" fill="#8A94AC" font-family="JetBrains Mono" font-size="10">INVENTORY</text></g>
+      <g class="boot-node" style="animation-delay:.35s" transform="translate(360,220)"><circle r="7" fill="#4F7CFF"/><text x="0" y="30" text-anchor="middle" fill="#8A94AC" font-family="JetBrains Mono" font-size="10">SALES</text></g>
+      <line class="boot-line" style="animation-delay:.5s" x1="40" y1="40" x2="200" y2="130" stroke="#232E4C" stroke-width="1.4"/>
+      <line class="boot-line" style="animation-delay:.6s" x1="360" y1="40" x2="200" y2="130" stroke="#232E4C" stroke-width="1.4"/>
+      <line class="boot-line" style="animation-delay:.7s" x1="40" y1="220" x2="200" y2="130" stroke="#232E4C" stroke-width="1.4"/>
+      <line class="boot-line" style="animation-delay:.8s" x1="360" y1="220" x2="200" y2="130" stroke="#232E4C" stroke-width="1.4"/>
+      <g class="boot-node" style="animation-delay:.95s" transform="translate(200,130)">
+        <circle r="16" fill="#0B1120" stroke="#00D9B8" stroke-width="2"/>
+        <circle r="5" fill="#00D9B8"/>
+      </g>
+    </svg>
+    <div class="boot-label mono">Unifying systems…</div>
+  </div>
+</div>
+
+<div id="scanline"></div>
+
+<!-- NAV -->
+<header>
+  <div class="navbar">
+    <a class="logo" href="index.html" aria-label="Stackly home"><img class="brand-logo" src="assets/stackly-logo-transparent.webp" alt="Stackly"></a>
+    <nav class="navlinks" id="navlinks">
+      <div id="navGlider"></div>
+      <a data-page="home" href="index.html">Home</a>
+      <a data-page="about" href="about.html">About Us</a>
+      <a data-page="service" href="services.html">Service</a>
+      <a data-page="blog" href="blog.html">Blog</a>
+      <a data-page="contact" href="contact.html">Contact</a>
+    </nav>
+    <div class="navcta">
+      <a class="btn" href="login.html">Log in</a>
+      <a class="btn btn-primary" href="signup.html">Sign up</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HOME ============ -->
+
+
+<!-- ============ ABOUT ============ -->
+
+
+<!-- ============ SERVICE ============ -->
+
+
+<!-- ============ BLOG ============ -->
+
+
+<!-- ============ CONTACT ============ -->
+
+
+<!-- ============ LOGIN ============ -->
+
+
+<!-- ============ SIGNUP ============ -->
+<section class="page" id="page-home">
+  <div class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">System status: all modules connected</div>
+        <h1>One system for<br>every part of<br><span class="hl">your operation.</span></h1>
+        <p class="lead">Stackly links finance, inventory, HR, and sales into a single live record — so a change in one module updates every other module instantly, not overnight.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="goPage(event,'signup')">Start free trial</button>
+          <button class="btn" onclick="goPage(event,'service')">See how it works</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><div class="num" data-count="118">0</div><div class="label">Countries running Stackly</div></div>
+          <div class="stat"><div class="num"><span data-count="42">0</span><span class="plus">M+</span></div><div class="label">Transactions synced / day</div></div>
+          <div class="stat"><div class="num" data-count="99">0</div><div class="label">Uptime, last 12 months (%)</div></div>
+        </div>
+      </div>
+      <div class="hero-photo reveal"><img src="assets/nexora-operations.webp" alt="Operations leaders collaborating in a modern control room"><span class="photo-label">Live operations / Austin</span></div>
+    </div>
+  </div>
+
+  <div class="section wrap module-web">
+    <div class="section-head reveal">
+      <div class="eyebrow">Core modules</div>
+      <h2>Five systems. One source of truth.</h2>
+      <p>Every module reads and writes to the same live dataset — no exports, no nightly syncs, no reconciling spreadsheets.</p>
+    </div>
+    <div class="grid-3 reveal-stagger">
+      <div class="card"><div class="icon">$</div><h3>Finance &amp; Accounting</h3><p>Ledgers, invoicing, and multi-entity consolidation update the moment a transaction happens anywhere in the business.</p><span class="tag">Real-time</span></div>
+      <div class="card"><div class="icon">◫</div><h3>Inventory &amp; Supply Chain</h3><p>Stock levels, purchase orders, and supplier lead times stay in sync with sales and production automatically.</p><span class="tag">Multi-warehouse</span></div>
+      <div class="card"><div class="icon">☰</div><h3>Human Resources</h3><p>Payroll, time-off, and headcount planning connect directly to departmental budgets in Finance.</p><span class="tag">Self-service</span></div>
+      <div class="card"><div class="icon">◎</div><h3>Sales &amp; CRM</h3><p>Every quote and order updates inventory and revenue forecasts without a separate reporting step.</p><span class="tag">Pipeline sync</span></div>
+      <div class="card"><div class="icon">▤</div><h3>Analytics &amp; BI</h3><p>Dashboards pull from live operational data, so a report from Monday still matches what happened on Friday.</p><span class="tag">Live dashboards</span></div>
+      <div class="card"><div class="icon">⚙</div><h3>Workflow Automation</h3><p>Set rules once — approvals, reorder points, escalations — and let Nexora route the work.</p><span class="tag">No-code rules</span></div>
+    </div>
+  </div>
+
+  <div class="section wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Why teams switch</div>
+      <h2>Built for the moment things change.</h2>
+    </div>
+    <div class="grid-3 reveal-stagger">
+      <div class="card"><h3>No duplicate data entry</h3><p>Enter a number once. Every module that depends on it updates immediately, with a full audit trail.</p></div>
+      <div class="card"><h3>Permissions that match your org</h3><p>Role-based access down to the field level, so finance sees margins and warehouse staff see stock counts — nothing more.</p></div>
+      <div class="card"><h3>Deploys in weeks, not quarters</h3><p>Prebuilt industry templates for manufacturing, retail, and services shorten setup dramatically.</p></div>
+    </div>
+  </div>
+
+  <div class="section-band"><div class="section wrap"><div class="split-feature"><div class="editorial-photo reveal"><img src="assets/nexora-team.webp" alt="Nexora implementation team working with a client"><span class="photo-label">Built around your team</span></div><div class="reveal"><div class="eyebrow">One operating picture</div><h2 style="font-size:34px;margin:14px 0 16px">See the decision before it becomes a delay.</h2><p>Live margin, cash, stock, and workforce signals sit side by side. Leaders can trace every result back to its source transaction and act with context.</p><div class="hero-actions"><button class="btn" onclick="goPage(event,'service')">Explore implementation</button></div></div></div></div></div>
+
+  <div class="section wrap"><div class="section-head reveal"><div class="eyebrow">Proven at scale</div><h2>Operational clarity, measured.</h2></div><div class="metric-strip reveal"><div class="metric-cell"><strong>37%</strong><span>faster month-end close</span></div><div class="metric-cell"><strong>22%</strong><span>less inventory held</span></div><div class="metric-cell"><strong>8.4h</strong><span>saved per manager weekly</span></div><div class="metric-cell"><strong>99.99%</strong><span>platform availability</span></div></div></div>
+
+  <div class="section wrap"><div class="quote-card reveal"><div class="eyebrow">Customer perspective</div><blockquote>“Nexora gave finance and the factory the same answer at the same time. That changed the quality of every planning conversation.”</blockquote><cite>Elena Park — COO, Meridian Components</cite></div></div>
+
+  <div class="section wrap"><div class="cta-panel reveal"><div><h2>Your operation deserves one clear answer.</h2><p>Launch a guided workspace and see how Nexora maps to your finance, inventory, people, and sales workflows.</p></div><button class="btn btn-primary" onclick="goPage(event,'signup')">Start your workspace</button></div></div>
+</section>
+
+<section class="page" id="page-about">
+  <div class="section wrap" style="padding-top:130px;">
+    <div class="about-hero">
+      <div class="reveal">
+        <div class="eyebrow">About Stackly</div>
+        <h2 style="font-size:36px;margin-top:14px;">We got tired of watching businesses run on disconnected spreadsheets.</h2>
+        <p style="margin-top:16px;font-size:16px;">Stackly started in 2015 when our founders — a plant operations lead and two systems engineers — kept seeing the same failure mode: finance, warehouse, and sales teams working from different versions of the truth. We built the system we wished we'd had.</p>
+      </div>
+      <div class="editorial-photo reveal"><img src="assets/nexora-team.webp" alt="Stackly team collaborating with operations leaders"><span class="photo-label">People behind the platform</span></div>
+    </div>
+  </div>
+
+  <div class="section wrap">
+    <div class="grid-2">
+      <div class="reveal">
+        <div class="eyebrow">Our path</div>
+        <h2 style="font-size:28px;margin-top:12px;">Milestones</h2>
+        <div class="timeline">
+          <div class="tl-item"><div class="yr">2015</div><h4>Founded in Austin, TX</h4><p>First version built for a single mid-size manufacturer.</p></div>
+          <div class="tl-item"><div class="yr">2018</div><h4>Multi-entity finance shipped</h4><p>Supported companies operating across borders and currencies.</p></div>
+          <div class="tl-item"><div class="yr">2021</div><h4>200 customers, 40 countries</h4><p>Expanded supply chain and HR modules based on customer requests.</p></div>
+          <div class="tl-item"><div class="yr">2024</div><h4>Real-time analytics layer</h4><p>Dashboards became live, removing the last nightly batch job in the system.</p></div>
+        </div>
+      </div>
+      <div class="reveal" style="align-self:start;">
+        <div class="eyebrow">What guides us</div>
+        <h2 style="font-size:28px;margin-top:12px;">Operating values</h2>
+        <div class="values-grid" style="grid-template-columns:1fr 1fr;margin-top:20px;">
+          <div class="value"><div class="num">01</div><h4>One record, always</h4><p>We don't build features that create a second version of the truth.</p></div>
+          <div class="value"><div class="num">02</div><h4>Visible by default</h4><p>Every change is logged and attributable — no silent edits.</p></div>
+          <div class="value"><div class="num">03</div><h4>Slow to lock in</h4><p>Your data exports cleanly, on your terms, at any time.</p></div>
+          <div class="value"><div class="num">04</div><h4>Support that ships fixes</h4><p>Support engineers can push a config fix the same day it's reported.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-band"><div class="section wrap"><div class="section-head reveal"><div class="eyebrow">Our footprint</div><h2>Close to the work, wherever it happens.</h2><p>Our distributed team supports complex operators across manufacturing, retail, logistics, and professional services.</p></div><div class="metric-strip reveal"><div class="metric-cell"><strong>420+</strong><span>organizations supported</span></div><div class="metric-cell"><strong>31</strong><span>languages in product</span></div><div class="metric-cell"><strong>14</strong><span>regional data zones</span></div><div class="metric-cell"><strong>4.9/5</strong><span>support satisfaction</span></div></div></div></div>
+
+  <div class="section wrap"><div class="split-feature"><div class="reveal"><div class="eyebrow">How we work</div><h2 style="font-size:34px;margin:14px 0">Operators, not spectators.</h2><p>Product teams sit in on closes, cycle counts, and planning meetings. Every release begins with a real operational constraint and ends with a measurable improvement.</p></div><div class="grid-2 reveal-stagger"><div class="value"><div class="num">01</div><h4>Listen in context</h4><p>We observe the work where it happens.</p></div><div class="value"><div class="num">02</div><h4>Ship in increments</h4><p>Value arrives without disruptive rewrites.</p></div><div class="value"><div class="num">03</div><h4>Measure outcomes</h4><p>Every change has a business metric.</p></div><div class="value"><div class="num">04</div><h4>Stay accountable</h4><p>Named experts remain after launch.</p></div></div></div></div>
+
+  <div class="section wrap"><div class="quote-card reveal"><div class="eyebrow">Our promise</div><blockquote>Enterprise software should make the operation feel calmer, clearer, and more capable every day.</blockquote><cite>Arun Mehta — Co-founder &amp; Chief Product Officer</cite></div></div>
+
+  <div class="section wrap"><div class="cta-panel reveal"><div><h2>Come build the operating system for real work.</h2><p>We are hiring product thinkers, engineers, and implementation specialists who care about the details.</p></div><button class="btn btn-primary" onclick="goPage(event,'contact')">Meet the team</button></div></div>
+</section>
+
+<section class="page" id="page-service">
+  <div class="section wrap" style="padding-top:130px;">
+    <div class="section-head reveal">
+      <div class="eyebrow">Services</div>
+      <h2>Everything needed to run on one system.</h2>
+      <p>Beyond the software, Stackly includes the implementation, migration, and training work most ERP rollouts underestimate.</p>
+    </div>
+    <div class="grid-3 reveal-stagger">
+      <div class="card"><div class="icon">⇄</div><h3>Data Migration</h3><p>We move your existing records from spreadsheets or legacy systems with a reconciled, audited handover.</p></div>
+      <div class="card"><div class="icon">◨</div><h3>Custom Workflows</h3><p>Approval chains, reorder rules, and escalation paths configured to match how your teams already work.</p></div>
+      <div class="card"><div class="icon">▣</div><h3>Integrations</h3><p>Connect Stackly to your existing e-commerce, banking, and shipping tools through open APIs.</p></div>
+      <div class="card"><div class="icon">◎</div><h3>Team Training</h3><p>Role-specific onboarding so finance, warehouse, and sales staff are productive from week one.</p></div>
+      <div class="card"><div class="icon">☰</div><h3>Managed Support</h3><p>A named support engineer who knows your configuration, not a ticket queue that starts from zero each time.</p></div>
+      <div class="card"><div class="icon">◫</div><h3>Compliance &amp; Audit</h3><p>SOC 2, GDPR, and industry-specific reporting built into the same records you already keep.</p></div>
+    </div>
+  </div>
+
+  <div class="section wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Implementation path</div>
+      <h2>From kickoff to go-live.</h2>
+    </div>
+    <div class="steps reveal-stagger">
+      <div class="step"><div class="idx">01</div><h4>Map your operation</h4><p>We document current workflows across every department before touching configuration.</p></div>
+      <div class="step"><div class="idx">02</div><h4>Migrate &amp; configure</h4><p>Historical data moves in, modules get configured to your approval chains and roles.</p></div>
+      <div class="step"><div class="idx">03</div><h4>Run in parallel</h4><p>Your team works in Stackly alongside existing tools until every number matches.</p></div>
+      <div class="step"><div class="idx">04</div><h4>Go live</h4><p>Legacy tools are switched off. Support stays engaged through the first close of books.</p></div>
+    </div>
+  </div>
+
+  <div class="section-band"><div class="section wrap"><div class="split-feature"><div class="editorial-photo reveal"><img src="assets/nexora-operations.webp" alt="Connected enterprise operations center"><span class="photo-label">Delivery with discipline</span></div><div class="reveal"><div class="eyebrow">Designed around risk</div><h2 style="font-size:34px;margin:14px 0">A rollout your operation can trust.</h2><p>Every migration is rehearsed, reconciled, and signed off by process owners. Cutover plans include clear owners, rollback points, and daily progress visibility.</p></div></div></div></div>
+
+  <div class="section wrap"><div class="section-head reveal"><div class="eyebrow">Service levels</div><h2>Support matched to your ambition.</h2></div><div class="grid-3 reveal-stagger"><div class="card"><span class="tag">Essential</span><h3 style="margin-top:18px">Core guidance</h3><p>Structured implementation, knowledge base access, and weekday technical support.</p></div><div class="card"><span class="tag">Growth</span><h3 style="margin-top:18px">Named expertise</h3><p>A dedicated success lead, quarterly optimization, and priority response.</p></div><div class="card"><span class="tag">Enterprise</span><h3 style="margin-top:18px">Always-on partnership</h3><p>24/7 coverage, solution architect, sandbox environments, and custom SLAs.</p></div></div></div>
+
+  <div class="section wrap"><div class="section-head reveal"><div class="eyebrow">Outcomes</div><h2>Value continues after launch.</h2></div><div class="metric-strip reveal"><div class="metric-cell"><strong>12 wk</strong><span>median implementation</span></div><div class="metric-cell"><strong>98.6%</strong><span>records reconciled first pass</span></div><div class="metric-cell"><strong>91%</strong><span>weekly adoption at day 30</span></div><div class="metric-cell"><strong>&lt;1h</strong><span>priority response target</span></div></div></div>
+
+  <div class="section wrap"><div class="cta-panel reveal"><div><h2>Make the move with confidence.</h2><p>Bring us your current systems map. We will outline the migration path, timeline, and risk controls.</p></div><button class="btn btn-primary" onclick="goPage(event,'contact')">Plan your rollout</button></div></div>
+</section>
+
+<section class="page" id="page-blog">
+  <div class="section wrap" style="padding-top:130px;">
+    <div class="section-head reveal">
+      <div class="eyebrow">Blog</div>
+      <h2>Notes on running one system.</h2>
+    </div>
+    <div class="filters">
+      <button class="active" data-filter="all" onclick="filterBlog(this,'all')">All</button>
+      <button data-filter="product" onclick="filterBlog(this,'product')">Product</button>
+      <button data-filter="industry" onclick="filterBlog(this,'industry')">Industry</button>
+      <button data-filter="guides" onclick="filterBlog(this,'guides')">Guides</button>
+    </div>
+    <div class="grid-3" id="blogGrid">
+      <article class="card blog-card" data-cat="product">
+        <div class="thumb"><svg viewBox="0 0 300 150"><line class="flow-line" x1="0" y1="75" x2="300" y2="75" stroke="#2C3A63"/><circle cx="60" cy="75" r="5" fill="#4F7CFF"/><circle cx="150" cy="75" r="5" fill="#00D9B8"/><circle cx="240" cy="75" r="5" fill="#FFB020"/></svg></div>
+        <div class="meta"><span class="cat">Product</span><span>·</span><span>6 min read</span></div>
+        <h3>Why live dashboards replaced our nightly reports</h3>
+        <p>How removing the overnight batch job changed the way finance teams close the month.</p>
+      </article>
+      <article class="card blog-card" data-cat="industry">
+        <div class="thumb"><svg viewBox="0 0 300 150"><circle cx="150" cy="75" r="40" fill="none" stroke="#1A2440"/><circle class="pulse-node" cx="150" cy="35" r="4" fill="#00D9B8"/></svg></div>
+        <div class="meta"><span class="cat">Industry</span><span>·</span><span>9 min read</span></div>
+        <h3>Manufacturing margins under pressure: what the data shows</h3>
+        <p>A look at supply chain volatility across 400 mid-size manufacturers on Stackly.</p>
+      </article>
+      <article class="card blog-card" data-cat="guides">
+        <div class="thumb"><svg viewBox="0 0 300 150"><line class="flow-line" x1="30" y1="30" x2="270" y2="120" stroke="#2C3A63"/></svg></div>
+        <div class="meta"><span class="cat">Guides</span><span>·</span><span>5 min read</span></div>
+        <h3>A checklist for migrating off spreadsheets</h3>
+        <p>The eight questions to answer before you move financial records into any ERP.</p>
+      </article>
+      <article class="card blog-card" data-cat="guides">
+        <div class="thumb"><svg viewBox="0 0 300 150"><rect x="40" y="40" width="220" height="70" fill="none" stroke="#1A2440"/></svg></div>
+        <div class="meta"><span class="cat">Guides</span><span>·</span><span>7 min read</span></div>
+        <h3>Setting approval chains that don't slow you down</h3>
+        <p>How to design multi-step approvals that stay fast under real volume.</p>
+      </article>
+      <article class="card blog-card" data-cat="product">
+        <div class="thumb"><svg viewBox="0 0 300 150"><circle class="pulse-node" cx="100" cy="75" r="5" fill="#4F7CFF"/><circle class="pulse-node" cx="200" cy="75" r="5" fill="#FFB020" style="animation-delay:.5s"/><line class="flow-line" x1="100" y1="75" x2="200" y2="75" stroke="#2C3A63"/></svg></div>
+        <div class="meta"><span class="cat">Product</span><span>·</span><span>4 min read</span></div>
+        <h3>Role-based permissions, explained field by field</h3>
+        <p>What each role can see and edit by default, and how to change it safely.</p>
+      </article>
+      <article class="card blog-card" data-cat="industry">
+        <div class="thumb"><svg viewBox="0 0 300 150"><polyline points="30,120 90,80 150,100 210,50 270,70" fill="none" stroke="#2C3A63" stroke-width="2"/></svg></div>
+        <div class="meta"><span class="cat">Industry</span><span>·</span><span>8 min read</span></div>
+        <h3>Retailers are consolidating tools faster than expected</h3>
+        <p>Survey data from 250 retail operations teams on tool sprawl in 2026.</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="section-band"><div class="section wrap"><div class="split-feature"><div class="editorial-photo reveal"><img src="assets/nexora-operations.webp" alt="Operations team using live enterprise data"><span class="photo-label">Featured field note</span></div><div class="reveal"><div class="eyebrow">Editor's pick</div><h2 style="font-size:34px;margin:14px 0">The operational cost of a number nobody trusts.</h2><p>Inside the hidden meetings, manual checks, and delayed decisions created by fragmented systems—and the practical route back to confidence.</p><div class="hero-actions"><a class="btn" href="404.html">Read the story</a></div></div></div></div></div>
+
+  <div class="section wrap"><div class="section-head reveal"><div class="eyebrow">Research desk</div><h2>Signals from the operating economy.</h2></div><div class="grid-3 reveal-stagger"><div class="card"><span class="tag">Benchmark</span><h3 style="margin-top:18px">2026 finance operations index</h3><p>Close times, forecast accuracy, and automation rates across 600 mid-market companies.</p></div><div class="card"><span class="tag">Report</span><h3 style="margin-top:18px">The inventory resilience gap</h3><p>Where excess stock hides and which operating signals predict it earliest.</p></div><div class="card"><span class="tag">Survey</span><h3 style="margin-top:18px">What frontline teams need</h3><p>1,200 operators on the tools, alerts, and approvals that help them move faster.</p></div></div></div>
+
+  <div class="section wrap"><div class="quote-card reveal"><div class="eyebrow">Reader favorite</div><blockquote>“The best ERP advice is specific enough to use on Monday morning. That is the standard we write to.”</blockquote><cite>Maya Chen — Editorial Director, Stackly Field Notes</cite></div></div>
+
+  <div class="section wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Briefing</div>
+      <h2>Five minutes for a sharper operating week.</h2>
+      <p>One useful benchmark, one implementation lesson, and one product pattern. Published every other Thursday.</p>
+    </div>
+    <form class="card reveal briefing-form" data-briefing-form>
+      <div class="field">
+        <input id="briefing-email" name="email" type="email" placeholder=" " autocomplete="email" required>
+        <label for="briefing-email">Work email</label>
+      </div>
+      <button type="submit" class="btn btn-primary">Join 12,000+ readers</button>
+      <span class="briefing-status" role="status" aria-live="polite"></span>
+    </form>
+  </div>
+
+  <div class="section wrap"><div class="cta-panel reveal"><div><h2>Turn ideas into an operating advantage.</h2><p>See how the patterns in Field Notes come together inside one connected Stackly workspace.</p></div><button class="btn btn-primary" onclick="goPage(event,'signup')">Explore Stackly</button></div></div>
+</section>
+
+<section class="page" id="page-contact">
+  <div class="section wrap" style="padding-top:130px;">
+    <div class="section-head reveal">
+      <div class="eyebrow">Contact</div>
+      <h2>Talk to someone who's set up an ERP before.</h2>
+      <p>Tell us about your operation. A solutions engineer — not a sales queue — will follow up within one business day.</p>
+    </div>
+    <div class="contact-grid">
+      <form class="reveal" id="contactForm" onsubmit="return handleContactSubmit(event)">
+        <div class="field">
+          <input type="text" placeholder=" " required>
+          <label>Full name</label>
+        </div>
+        <div class="field">
+          <input type="email" placeholder=" " required>
+          <label>Work email</label>
+        </div>
+        <div class="field">
+          <input type="text" placeholder=" " required>
+          <label>Company</label>
+        </div>
+        <div class="field">
+          <textarea placeholder=" " required></textarea>
+          <label>What are you trying to solve?</label>
+        </div>
+        <button type="submit" class="btn btn-primary submit-btn" id="contactBtn">
+          <span class="txt">Send message</span>
+          <span class="check"><svg width="20" height="20" viewBox="0 0 24 24"><path class="check-draw" d="M5 13l4 4L19 7" fill="none" stroke="#08131a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+      </form>
+      <div class="reveal">
+        <div class="contact-info-item">
+          <div class="icon">@</div>
+          <div><h4 style="font-size:15px;margin-bottom:4px;">Email</h4><p>hello@stackly-erp.example</p></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="icon">☏</div>
+          <div><h4 style="font-size:15px;margin-bottom:4px;">Phone</h4><p>+1 (512) 555-0148 — Mon–Fri, 9am–6pm CT</p></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="icon">◍</div>
+          <div><h4 style="font-size:15px;margin-bottom:4px;">Office</h4><p>412 Congress Ave, Austin, TX 78701</p></div>
+        </div>
+        <div class="orb-wrap" style="height:200px;margin-top:20px;">
+          <svg viewBox="0 0 400 200">
+            <line class="flow-line" x1="40" y1="100" x2="360" y2="100" stroke="#232E4C"/>
+            <circle class="pulse-node" cx="120" cy="100" r="5" fill="#4F7CFF"/>
+            <circle class="pulse-node" cx="220" cy="100" r="5" fill="#00D9B8" style="animation-delay:.4s"/>
+            <circle class="pulse-node" cx="320" cy="100" r="5" fill="#FFB020" style="animation-delay:.8s"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-login">
+  <div class="auth-wrap">
+    <div class="auth-bg">
+      <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+        <line class="flow-line" x1="0" y1="150" x2="800" y2="150" stroke="#1A2440"/>
+        <line class="flow-line" x1="0" y1="450" x2="800" y2="450" stroke="#1A2440" style="animation-delay:.3s"/>
+        <circle class="pulse-node" cx="120" cy="150" r="4" fill="#4F7CFF"/>
+        <circle class="pulse-node" cx="680" cy="450" r="4" fill="#00D9B8" style="animation-delay:.6s"/>
+        <circle class="pulse-node" cx="400" cy="300" r="4" fill="#FFB020" style="animation-delay:.9s"/>
+      </svg>
+    </div>
+    <div class="auth-card">
+      <a class="logo" href="index.html" aria-label="Stackly home"><img class="brand-logo" src="assets/stackly-logo-transparent.webp" alt="Stackly"></a>
+      <h2>Welcome back</h2>
+      <p class="sub">Log in to your workspace</p>
+      <form onsubmit="return handleAuthSubmit(event,'loginBtn')">
+        <div class="field"><input type="email" placeholder=" " required><label>Work email</label></div>
+        <div class="field"><input type="password" placeholder=" " required><label>Password</label></div>
+        <div class="auth-row">
+          <label style="display:flex;align-items:center;gap:8px;"><input type="checkbox">Remember me</label>
+          <a href="404.html">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary" id="loginBtn" style="width:100%;">
+          <span class="spinner"></span><span class="label-text">Log in</span>
+        </button>
+      </form>
+      <div class="divider">or</div>
+      <a class="btn" href="404.html" style="width:100%;text-align:center;">Continue with SSO</a>
+      <div class="auth-switch">Don't have a workspace? <a href="signup.html">Sign up</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="page active" id="page-signup">
+  <div class="auth-wrap">
+    <div class="auth-bg">
+      <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+        <line class="flow-line" x1="0" y1="200" x2="800" y2="200" stroke="#1A2440"/>
+        <line class="flow-line" x1="0" y1="480" x2="800" y2="480" stroke="#1A2440" style="animation-delay:.3s"/>
+        <circle class="pulse-node" cx="200" cy="200" r="4" fill="#00D9B8"/>
+        <circle class="pulse-node" cx="600" cy="480" r="4" fill="#FFB020" style="animation-delay:.6s"/>
+      </svg>
+    </div>
+    <div class="auth-card">
+      <a class="logo" href="index.html" aria-label="Stackly home"><img class="brand-logo" src="assets/stackly-logo-transparent.webp" alt="Stackly"></a>
+      <h2>Create your workspace</h2>
+      <p class="sub">Start your 14-day free trial — no card required</p>
+      <form onsubmit="return handleAuthSubmit(event,'signupBtn')">
+        <div class="field"><input type="text" placeholder=" " required><label>Full name</label></div>
+        <div class="field"><input type="email" placeholder=" " required><label>Work email</label></div>
+        <div class="field"><input type="text" placeholder=" " required><label>Company</label></div>
+        <div class="field">
+          <input type="password" placeholder=" " id="pw" required oninput="checkStrength(this.value)">
+          <label>Password</label>
+          <div class="strength"><div class="strength-bar" id="strengthBar"></div></div>
+          <span class="strength-label" id="strengthLabel">Use 8+ characters</span>
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" required>
+          <span>I agree to the Terms of Service and Privacy Policy.</span>
+        </div>
+        <button type="submit" class="btn btn-primary" id="signupBtn" style="width:100%;">
+          <span class="spinner"></span><span class="label-text">Create workspace</span>
+        </button>
+      </form>
+      <div class="auth-switch">Already have a workspace? <a href="login.html">Log in</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="logo" href="index.html" aria-label="Stackly home"><img class="brand-logo" src="assets/stackly-logo-transparent.webp" alt="Stackly"></a>
+      <p>One connected operating system for finance, inventory, people, sales, and the decisions between them.</p>
+      <div class="footer-contact"><a href="mailto:hello@stackly-erp.example">hello@stackly-erp.example</a><a href="tel:+15125550148">+1 (512) 555-0148</a><span style="font-size:13px;color:var(--muted)">Austin, Texas · Serving teams worldwide</span></div>
+      <div class="socials" aria-label="Stackly social media">
+        <a class="social-link" href="404.html" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M5.2 7.7H1.6V22h3.6V7.7ZM3.4 2A2.1 2.1 0 1 0 3.4 6.2 2.1 2.1 0 0 0 3.4 2ZM22 13.8c0-4.3-2.3-6.4-5.4-6.4-2.5 0-3.6 1.4-4.2 2.3v-2h-3.6V22h3.6v-8c0-2.1.4-4.2 3.1-4.2 2.7 0 2.7 2.5 2.7 4.3V22H22v-8.2Z"/></svg></a>
+        <a class="social-link" href="404.html" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22H17l-4.9-6.4L6.5 22H3.3l7.3-8.4L2.8 2h6.4l4.4 5.8L18.9 2Zm-1.1 17.9h1.7L8.2 4H6.4l11.4 15.9Z"/></svg></a>
+        <a class="social-link" href="404.html" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm10.5 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg></a>
+        <a class="social-link" href="404.html" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col"><h5>Product</h5><a href="services.html">Finance</a><a href="services.html">Inventory</a><a href="services.html">People &amp; HR</a><a href="services.html">Sales &amp; CRM</a><a href="services.html">Analytics</a></div>
+      <div class="footer-col"><h5>Solutions</h5><a href="services.html">Manufacturing</a><a href="services.html">Retail</a><a href="services.html">Distribution</a><a href="services.html">Professional services</a><a href="contact.html">Enterprise</a></div>
+      <div class="footer-col"><h5>Company</h5><a href="about.html">About us</a><a href="blog.html">Field Notes</a><a href="about.html">Careers</a><a href="contact.html">Partners</a><a href="contact.html">Contact</a></div>
+      <div class="footer-col"><h5>Resources</h5><a href="blog.html">Guides</a><a href="blog.html">Research</a><a href="contact.html">Help center</a><a href="contact.html">System status</a><a href="login.html">Customer login</a></div>
+    </div>
+  </div>
+  <div class="footer-newsletter"><div><h4>Operational intelligence, twice a month.</h4><p>Benchmarks, rollout lessons, and practical ideas from Stackly Field Notes.</p></div><form class="newsletter-form" onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed ✓'"><input type="email" required aria-label="Email address" placeholder="Work email address"><button class="btn btn-primary" type="submit">Subscribe</button></form></div>
+  <div class="footer-bottom"><span>© 2026 Stackly Systems, Inc. All rights reserved.</span><div class="footer-legal"><a href="404.html">Privacy</a><a href="404.html">Terms</a><a href="404.html">Cookies</a><span class="mono">All systems operational</span></div></div>
+</footer>
+
+<script>
+// ---------- BOOT ----------
+window.addEventListener('load', ()=>{
+  setTimeout(()=>document.getElementById('boot').classList.add('done'), 1400);
+});
+
+// ---------- PAGE NAV ----------
+const pages = ['home','about','service','blog','contact','login','signup'];
+const pageFiles = {home:'index.html',about:'about.html',service:'services.html',blog:'blog.html',contact:'contact.html',login:'login.html',signup:'signup.html'};
+const pageTitles = {home:'Stackly — Enterprise Resource Planning',about:'About Stackly',service:'Stackly Services',blog:'Stackly Field Notes',contact:'Contact Stackly',login:'Log in to Stackly',signup:'Create your Stackly workspace'};
+function goPage(e, name, updateHistory=true){
+  if(e) e.preventDefault();
+  if(!document.getElementById('page-'+name)) return;
+  pages.forEach(p=>{
+    const page = document.getElementById('page-'+p);
+    if(page) page.classList.toggle('active', p===name);
+  });
+  document.querySelectorAll('.navlinks a').forEach(link=>{
+    link.classList.toggle('active', link.dataset.page===name);
+  });
+  document.title = pageTitles[name] || pageTitles.home;
+  if(updateHistory && pageFiles[name]) updateRoute(name);
+  moveGlider();
+  window.scrollTo({top:0,behavior:'instant'});
+  const sl = document.getElementById('scanline');
+  sl.classList.remove('run'); void sl.offsetWidth; sl.classList.add('run');
+  initReveal();
+  animateCounters();
+}
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a[href$=".html"]');
+  if(!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || link.target==='_blank' || e.defaultPrevented) return;
+  const file=link.getAttribute('href').split('/').pop();
+  const page=Object.keys(pageFiles).find(key=>pageFiles[key]===file);
+  if(page) goPage(e,page,true);
+});
+function updateRoute(name){
+  try{
+    const url = location.protocol === 'file:' ? '#'+name : pageFiles[name];
+    history.pushState({page:name},'',url);
+  }catch(error){
+    // Page switching must never depend on History API availability.
+  }
+}
+window.addEventListener('popstate',event=>{
+  const file=location.pathname.split('/').pop() || 'index.html';
+  const hashPage=location.hash.replace('#','');
+  const page=event.state?.page || (pages.includes(hashPage) ? hashPage : '') || Object.keys(pageFiles).find(key=>pageFiles[key]===file) || 'home';
+  goPage(null,page,false);
+});
+if(location.protocol === 'file:' && pages.includes(location.hash.replace('#',''))){
+  setTimeout(()=>goPage(null,location.hash.replace('#',''),false),0);
+}
+function moveGlider(){
+  const active = document.querySelector('.navlinks a.active');
+  const glider = document.getElementById('navGlider');
+  if(active){
+    glider.style.left = active.offsetLeft + 'px';
+    glider.style.width = active.offsetWidth + 'px';
+  } else {
+    glider.style.width = '0px';
+  }
+}
+window.addEventListener('resize', moveGlider);
+setTimeout(moveGlider, 200);
+
+// ---------- SCROLL REVEAL ----------
+function initReveal(){
+  const els = document.querySelectorAll('.page.active .reveal, .page.active .reveal-stagger');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){ entry.target.classList.add('visible'); obs.unobserve(entry.target); }
+    });
+  }, {threshold:0.15});
+  els.forEach(el=>obs.observe(el));
+}
+initReveal();
+
+// ---------- COUNTER ANIMATION ----------
+function animateCounters(){
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    if(el.dataset.done) return;
+    const target = parseInt(el.dataset.count,10);
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting && !el.dataset.done){
+          el.dataset.done = "1";
+          let cur = 0;
+          const step = Math.max(1, Math.round(target/40));
+          const iv = setInterval(()=>{
+            cur += step;
+            if(cur >= target){ cur = target; clearInterval(iv); }
+            el.textContent = cur;
+          }, 25);
+          obs.disconnect();
+        }
+      });
+    }, {threshold:0.4});
+    obs.observe(el);
+  });
+}
+animateCounters();
+
+// ---------- CARD GLOW FOLLOW ----------
+document.addEventListener('mousemove', (e)=>{
+  const card = e.target.closest('.card');
+  if(card){
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }
+});
+
+// ---------- BLOG FILTER ----------
+function filterBlog(btn, filter){
+  document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.blog-card').forEach(card=>{
+    const show = filter==='all' || card.dataset.cat===filter;
+    if(show){
+      card.dataset.hidden = "false";
+      card.style.animation = 'none';
+      requestAnimationFrame(()=>{ card.style.animation = 'pageIn .45s ease both'; });
+    } else {
+      card.dataset.hidden = "true";
+    }
+  });
+}
+
+// ---------- CONTACT SUBMIT ----------
+function handleContactSubmit(e){
+  e.preventDefault();
+  const btn = document.getElementById('contactBtn');
+  btn.classList.add('sent');
+  setTimeout(()=>{ btn.classList.remove('sent'); document.getElementById('contactForm').reset(); }, 2600);
+  return false;
+}
+
+// ---------- AUTH SUBMIT ----------
+function handleAuthSubmit(e, btnId){
+  e.preventDefault();
+  const btn = document.getElementById(btnId);
+  btn.classList.add('loading');
+  btn.disabled = true;
+  setTimeout(()=>{
+    btn.classList.remove('loading');
+    btn.disabled = false;
+    btn.querySelector('.label-text').textContent = 'Success — redirecting…';
+  }, 1400);
+  return false;
+}
+
+// ---------- PASSWORD STRENGTH ----------
+function checkStrength(val){
+  const bar = document.getElementById('strengthBar');
+  const label = document.getElementById('strengthLabel');
+  let score = 0;
+  if(val.length >= 8) score++;
+  if(/[A-Z]/.test(val)) score++;
+  if(/[0-9]/.test(val)) score++;
+  if(/[^A-Za-z0-9]/.test(val)) score++;
+  const pct = [0,25,50,75,100][score];
+  const colors = ['#232E4C','#FF6B6B','#FFB020','#4F7CFF','#00D9B8'];
+  const labels = ['Use 8+ characters','Weak','Fair','Good','Strong'];
+  bar.style.width = pct + '%';
+  bar.style.background = colors[score];
+  label.textContent = labels[score];
+  label.style.color = colors[score];
+}
+</script>
+<script src="assets/responsive.js?v=5"></script>
+<script src="assets/auth-routing.js?v=3"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
