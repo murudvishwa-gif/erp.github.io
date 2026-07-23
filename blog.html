@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Stackly Field Notes</title>
+<meta name="description" content="Read Stackly Field Notes about enterprise operations, ERP implementation, reporting, and planning.">
+<link rel="canonical" href="https://murudvishwa-gif.github.io/erp.github.io/blog.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -784,14 +786,9 @@ footer{border-top:1px solid var(--line);padding:82px 32px 30px;}
       <h2>Welcome back</h2>
       <p class="sub">Log in to your workspace</p>
       <form onsubmit="return handleAuthSubmit(event,'loginBtn')">
-        <div class="field"><input type="email" placeholder=" " required><label>Work email</label></div>
-        <div class="field"><input type="password" placeholder=" " required><label>Password</label></div>
-        <div class="auth-row">
-          <label style="display:flex;align-items:center;gap:8px;"><input type="checkbox">Remember me</label>
-          <a href="404.html">Forgot password?</a>
-        </div>
+        <p class="sub">Portfolio demonstration only. No account or credentials are required.</p>
         <button type="submit" class="btn btn-primary" id="loginBtn" style="width:100%;">
-          <span class="spinner"></span><span class="label-text">Log in</span>
+          <span class="spinner"></span><span class="label-text">Open user demo</span>
         </button>
       </form>
       <div class="divider">or</div>
@@ -816,21 +813,13 @@ footer{border-top:1px solid var(--line);padding:82px 32px 30px;}
       <h2>Create your workspace</h2>
       <p class="sub">Start your 14-day free trial — no card required</p>
       <form onsubmit="return handleAuthSubmit(event,'signupBtn')">
-        <div class="field"><input type="text" placeholder=" " required><label>Full name</label></div>
-        <div class="field"><input type="email" placeholder=" " required><label>Work email</label></div>
-        <div class="field"><input type="text" placeholder=" " required><label>Company</label></div>
-        <div class="field">
-          <input type="password" placeholder=" " id="pw" required oninput="checkStrength(this.value)">
-          <label>Password</label>
-          <div class="strength"><div class="strength-bar" id="strengthBar"></div></div>
-          <span class="strength-label" id="strengthLabel">Use 8+ characters</span>
-        </div>
+        <p class="sub">This static portfolio demonstration does not create or store accounts.</p>
         <div class="checkbox-row">
           <input type="checkbox" required>
           <span>I agree to the Terms of Service and Privacy Policy.</span>
         </div>
         <button type="submit" class="btn btn-primary" id="signupBtn" style="width:100%;">
-          <span class="spinner"></span><span class="label-text">Create workspace</span>
+          <span class="spinner"></span><span class="label-text">Open workspace demo</span>
         </button>
       </form>
       <div class="auth-switch">Already have a workspace? <a href="login.html">Log in</a></div>

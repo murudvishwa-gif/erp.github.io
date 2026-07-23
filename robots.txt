@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://murudvishwa-gif.github.io/erp.github.io/sitemap.xml
